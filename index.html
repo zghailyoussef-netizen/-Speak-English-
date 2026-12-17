@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="description" content="Learn everyday English with friendly Darija translations and pronunciation.">
+  <title>Speak English — English, one word at a time</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #19352e;
+      --muted: #788780;
+      --green: #27745e;
+      --green-dark: #1d5e4b;
+      --mint: #e4f2e9;
+      --cream: #f6f7f2;
+      --white: #fff;
+      --line: #e9eee8;
+      --orange: #e9a45f;
+      --shadow: 0 16px 42px rgba(34, 69, 54, .08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 92% 5%, rgba(233, 164, 95, .12), transparent 25rem),
+        var(--cream);
+    }
+    button { font: inherit; }
+    .app { width: min(1120px, 100% - 40px); margin: 0 auto; padding: 28px 0 56px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 38px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+    .brand-mark {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border-radius: 15px;
+      color: #fff;
+      background: var(--green);
+      box-shadow: 0 7px 16px rgba(39, 116, 94, .2);
+    }
+    .brand-mark svg { width: 24px; height: 24px; }
+    .brand-name { font-size: 17px; font-weight: 800; letter-spacing: -.5px; }
+    .brand-tagline { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; font-weight: 500; letter-spacing: .1px; }
+    .level-pill { padding: 9px 14px; border: 1px solid #e7ece5; border-radius: 999px; color: var(--green-dark); background: rgba(255,255,255,.75); font-size: 12px; font-weight: 700; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 230px;
+      padding: 36px 42px;
+      border-radius: 28px;
+      color: #fff;
+      background: linear-gradient(112deg, #24745d 0%, #39856b 68%, #5d9b78 100%);
+      box-shadow: 0 18px 38px rgba(39, 116, 94, .16);
+    }
+    .hero::after {
+      position: absolute;
+      top: -105px;
+      right: 105px;
+      width: 310px;
+      height: 310px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 50%;
+      box-shadow: 0 0 0 36px rgba(255,255,255,.045), 0 0 0 72px rgba(255,255,255,.035);
+      content: "";
+      pointer-events: none;
+    }
+    .hero-copy { position: relative; z-index: 1; max-width: 530px; }
+    .eyebrow { margin: 0 0 12px; color: #d3ebd8; font-size: 11px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(30px, 5vw, 43px); line-height: 1.1; letter-spacing: -1.7px; }
+    .hero-copy > p:last-child { max-width: 440px; margin: 13px 0 0; color: #e0efe4; font-size: 15px; line-height: 1.65; }
+    .hero-art { position: relative; z-index: 1; display: grid; width: 122px; height: 122px; flex: 0 0 122px; place-items: center; border: 1px solid rgba(255,255,255,.22); border-radius: 36px; background: rgba(255,255,255,.13); transform: rotate(4deg); }
+    .hero-art span { font-size: 58px; transform: rotate(-4deg); }
+
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 34px 0 15px; }
+    .section-heading h2 { margin: 0; font-size: 20px; letter-spacing: -.55px; }
+    .section-heading p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    .progress-copy { color: var(--muted); font-size: 12px; font-weight: 650; white-space: nowrap; }
+
+    .lesson-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+    .lesson-card {
+      display: flex;
+      min-height: 137px;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      color: var(--ink);
+      text-align: left;
+      background: var(--white);
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .lesson-card:hover { border-color: #c9ded0; box-shadow: 0 9px 22px rgba(34,69,54,.07); transform: translateY(-2px); }
+    .lesson-card[aria-current="true"] { border-color: #7ab294; box-shadow: 0 0 0 2px rgba(39,116,94,.1); }
+    .lesson-card-top { display: flex; width: 100%; align-items: center; justify-content: space-between; }
+    .lesson-icon { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 13px; background: var(--mint); font-size: 20px; }
+    .lesson-number { color: #9aa69e; font-size: 11px; font-weight: 750; }
+    .lesson-title { margin-top: 13px; font-size: 14px; font-weight: 750; }
+    .lesson-meta { margin-top: 4px; color: var(--muted); font-size: 11px; }
+    .lesson-card.is-done .lesson-number { color: var(--green); }
+
+    .lesson-panel {
+      margin-top: 23px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+    .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 27px 19px; }
+    .panel-title-wrap { display: flex; align-items: center; gap: 13px; }
+    .panel-icon { display: grid; width: 45px; height: 45px; flex: 0 0 45px; place-items: center; border-radius: 15px; background: #fff3e5; font-size: 23px; }
+    .panel-heading h2 { margin: 0; font-size: 19px; letter-spacing: -.45px; }
+    .panel-heading p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .lesson-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .word-list { padding: 0 27px; }
+    .word-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 16px 0; border-top: 1px solid #eff2ee; }
+    .word-english { font-size: 15px; font-weight: 750; }
+    .word-darija { margin-top: 5px; color: var(--muted); font-size: 13px; }
+    .word-arabic { margin-left: 5px; color: #426653; font-size: 14px; }
+    .speak-button {
+      display: flex;
+      min-width: 91px;
+      min-height: 42px;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 0 12px;
+      border: 1px solid #dfece3;
+      border-radius: 13px;
+      color: var(--green-dark);
+      background: #f3f8f3;
+      font-size: 12px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: background .15s ease, transform .15s ease;
+    }
+    .speak-button:hover { background: #e5f2e8; transform: translateY(-1px); }
+    .speak-button svg { width: 17px; height: 17px; }
+    .panel-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; padding: 16px 27px; background: #fbfcfa; }
+    .tip { margin: 0; color: var(--muted); font-size: 11px; }
+    .complete-button {
+      min-height: 43px;
+      padding: 0 17px;
+      border: 0;
+      border-radius: 13px;
+      color: #fff;
+      background: var(--green);
+      font-size: 12px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: background .15s ease;
+    }
+    .complete-button:hover { background: var(--green-dark); }
+    .complete-button.is-done { color: var(--green-dark); background: #e5f2e8; }
+    .status { min-height: 20px; margin: 12px 2px 0; color: var(--muted); font-size: 12px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
+    button:focus-visible { outline: 3px solid #f1b56c; outline-offset: 3px; }
+
+    @media (max-width: 760px) {
+      .app { width: min(100% - 28px, 600px); padding-top: 17px; }
+      .topbar { margin-bottom: 23px; }
+      .hero { min-height: 205px; padding: 27px 24px; border-radius: 23px; }
+      .hero-art { width: 88px; height: 88px; flex-basis: 88px; border-radius: 28px; }
+      .hero-art span { font-size: 43px; }
+      .hero::after { right: 38px; }
+      .lesson-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .lesson-card { min-height: 123px; padding: 14px; }
+      .section-heading { margin-top: 27px; }
+    }
+    @media (max-width: 430px) {
+      .app { width: calc(100% - 24px); padding-bottom: 30px; }
+      .brand-mark { width: 40px; height: 40px; }
+      .level-pill { padding: 8px 11px; font-size: 11px; }
+      .hero { min-height: 190px; padding: 24px 20px; }
+      .hero-art { width: 62px; height: 62px; flex-basis: 62px; border-radius: 21px; }
+      .hero-art span { font-size: 31px; }
+      .hero-copy > p:last-child { font-size: 13px; }
+      .section-heading h2 { font-size: 18px; }
+      .progress-copy { font-size: 11px; }
+      .panel-heading { padding: 19px 16px 16px; }
+      .word-list { padding: 0 16px; }
+      .word-row { padding: 14px 0; }
+      .word-english { font-size: 14px; }
+      .word-darija { font-size: 12px; }
+      .speak-button { min-width: 74px; min-height: 40px; padding: 0 9px; font-size: 11px; }
+      .panel-footer { align-items: flex-start; padding: 14px 16px; }
+      .tip { max-width: 155px; line-height: 1.45; }
+      .complete-button { padding: 0 12px; font-size: 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Speak English home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M4.5 5.75A2.75 2.75 0 0 1 7.25 3h9.5a2.75 2.75 0 0 1 2.75 2.75v7a2.75 2.75 0 0 1-2.75 2.75h-5.2l-4.3 4v-4h0A2.75 2.75 0 0 1 4.5 12.75v-7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M8 8h8M8 11.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">Speak English<span class="brand-tagline">A little practice, a lot of progress</span></span>
+      </a>
+      <span class="level-pill">🌱 Beginner</span>
+    </header>
+
+    <section class="hero" aria-labelledby="welcome-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Marhaba! Welcome</p>
+        <h1 id="welcome-title">English, one word<br>at a time.</h1>
+        <p>Learn useful English for everyday life, with Darija to help you along the way.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><span>📚</span></div>
+    </section>
+
+    <section aria-labelledby="lessons-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="lessons-title">Your lessons</h2>
+          <p>Choose a topic and start learning</p>
+        </div>
+        <span class="progress-copy" id="progress-copy">0 of 4 complete</span>
+      </div>
+      <nav class="lesson-grid" id="lesson-nav" aria-label="Choose a lesson"></nav>
+    </section>
+
+    <section class="lesson-panel" aria-labelledby="lesson-title">
+      <div class="panel-heading">
+        <div class="panel-title-wrap">
+          <span class="panel-icon" id="panel-icon" aria-hidden="true"></span>
+          <div>
+            <h2 id="lesson-title"></h2>
+            <p id="lesson-subtitle"></p>
+          </div>
+        </div>
+        <span class="lesson-count" id="lesson-count"></span>
+      </div>
+      <div class="word-list" id="word-list"></div>
+      <div class="panel-footer">
+        <p class="tip">💡 Tap the speaker to hear each English word.</p>
+        <button class="complete-button" id="complete-button" type="button"></button>
+      </div>
+    </section>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <script>
+    const lessons = [
+      {
+        title: "Greetings",
+        icon: "👋",
+        subtitle: "Friendly words to start a conversation",
+        words: [
+          { english: "Hello", latin: "Salam", arabic: "سلام" },
+          { english: "Good morning", latin: "Sbah l-khir", arabic: "صباح الخير" },
+          { english: "Good evening", latin: "Msa l-khir", arabic: "مسا الخير" },
+          { english: "How are you?", latin: "Labas?", arabic: "لاباس؟" },
+          { english: "I'm fine, thank you.", latin: "Labas, shukran", arabic: "لاباس، شكرا" },
+          { english: "Goodbye", latin: "Bslama", arabic: "بسلامة" },
+          { english: "Please", latin: "Afak", arabic: "عافاك" },
+          { english: "Thank you", latin: "Shukran", arabic: "شكرا" }
+        ]
+      },
+      {
+        title: "Numbers",
+        icon: "🔢",
+        subtitle: "Count from one to ten",
+        words: [
+          { english: "One", latin: "Wahed", arabic: "واحد" },
+          { english: "Two", latin: "Jouj", arabic: "جوج" },
+          { english: "Three", latin: "Tlata", arabic: "ثلاثة" },
+          { english: "Four", latin: "Rb3a", arabic: "ربعة" },
+          { english: "Five", latin: "Khmsa", arabic: "خمسة" },
+          { english: "Six", latin: "Setta", arabic: "ستة" },
+          { english: "Seven", latin: "Seb3a", arabic: "سبعة" },
+          { english: "Eight", latin: "Tmenya", arabic: "تمنية" },
+          { english: "Nine", latin: "Tes3oud", arabic: "تسعود" },
+          { english: "Ten", latin: "3echra", arabic: "عشرة" }
+        ]
+      },
+      {
+        title: "Family",
+        icon: "👨‍👩‍👧‍👦",
+        subtitle: "Talk about the people close to you",
+        words: [
+          { english: "Family", latin: "L3a2ila", arabic: "العائلة" },
+          { english: "Mother", latin: "Mama", arabic: "ماما" },
+          { english: "Father", latin: "Baba", arabic: "بابا" },
+          { english: "Brother", latin: "Khouya", arabic: "خويا" },
+          { english: "Sister", latin: "Khti", arabic: "ختي" },
+          { english: "Son / boy", latin: "Weld", arabic: "ولد" },
+          { english: "Daughter / girl", latin: "Bent", arabic: "بنت" },
+          { english: "Friend", latin: "Sahbi / Sahbti", arabic: "صاحبي / صاحبتي" }
+        ]
+      },
+      {
+        title: "Coffee and Food",
+        icon: "☕",
+        subtitle: "Simple words for a café or a meal",
+        words: [
+          { english: "Coffee", latin: "Qhwa", arabic: "قهوة" },
+          { english: "Tea", latin: "Atay", arabic: "أتاي" },
+          { english: "Water", latin: "Lma", arabic: "الما" },
+          { english: "Bread", latin: "Khobz", arabic: "خبز" },
+          { english: "Milk", latin: "7lib", arabic: "حليب" },
+          { english: "Sugar", latin: "Sukkar", arabic: "سكر" },
+          { english: "One coffee, please.", latin: "Afak, wa7d qhwa", arabic: "عافاك، واحد قهوة" },
+          { english: "The bill, please.", latin: "L7sab, afak", arabic: "الحساب، عافاك" },
+          { english: "Delicious!", latin: "Bnina!", arabic: "بنينة!" }
+        ]
+      }
+    ];
+
+    const lessonNav = document.querySelector("#lesson-nav");
+    const wordList = document.querySelector("#word-list");
+    const status = document.querySelector("#status");
+    const completeButton = document.querySelector("#complete-button");
+    const completed = new Set();
+    let activeLesson = 0;
+
+    const speakerIcon = `
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>`;
+
+    function render() {
+      lessonNav.innerHTML = lessons.map((lesson, index) => `
+        <button class="lesson-card${completed.has(index) ? " is-done" : ""}" type="button"
+          data-lesson="${index}" aria-current="${index === activeLesson ? "true" : "false"}">
+          <span class="lesson-card-top">
+            <span class="lesson-icon" aria-hidden="true">${lesson.icon}</span>
+            <span class="lesson-number">${completed.has(index) ? "✓ Done" : `0${index + 1}`}</span>
+          </span>
+          <span class="lesson-title">${lesson.title}</span>
+          <span class="lesson-meta">${lesson.words.length} useful words</span>
+        </button>
+      `).join("");
+
+      const lesson = lessons[activeLesson];
+      document.querySelector("#panel-icon").textContent = lesson.icon;
+      document.querySelector("#lesson-title").textContent = lesson.title;
+      document.querySelector("#lesson-subtitle").textContent = lesson.subtitle;
+      document.querySelector("#lesson-count").textContent = `${lesson.words.length} words`;
+      document.querySelector("#progress-copy").textContent = `${completed.size} of ${lessons.length} complete`;
+      completeButton.textContent = completed.has(activeLesson) ? "✓ Completed" : "Mark as complete";
+      completeButton.classList.toggle("is-done", completed.has(activeLesson));
+      completeButton.setAttribute("aria-pressed", String(completed.has(activeLesson)));
+      wordList.innerHTML = lesson.words.map((word) => `
+        <div class="word-row">
+          <div>
+            <div class="word-english">${word.english}</div>
+            <div class="word-darija">${word.latin}<span class="word-arabic" lang="ar" dir="rtl">${word.arabic}</span></div>
+          </div>
+          <button class="speak-button" type="button" data-speak="${word.english}" aria-label="Hear ${word.english} pronounced">
+            ${speakerIcon}<span>Listen</span>
+          </button>
+        </div>
+      `).join("");
+    }
+
+    lessonNav.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-lesson]");
+      if (!button) return;
+      activeLesson = Number(button.dataset.lesson);
+      status.textContent = "";
+      render();
+    });
+
+    wordList.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-speak]");
+      if (!button) return;
+      if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        status.textContent = "Audio pronunciation is not available in this browser.";
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(button.dataset.speak);
+      utterance.lang = "en-US";
+      utterance.rate = 0.85;
+      window.speechSynthesis.speak(utterance);
+      status.textContent = `Playing pronunciation: ${button.dataset.speak}`;
+    });
+
+    completeButton.addEventListener("click", () => {
+      if (completed.has(activeLesson)) {
+        completed.delete(activeLesson);
+        status.textContent = `${lessons[activeLesson].title} marked as not complete.`;
+      } else {
+        completed.add(activeLesson);
+        status.textContent = `${lessons[activeLesson].title} complete. Well done!`;
+      }
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
